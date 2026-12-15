@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#081426">
+<title>TrustLens NG — Check before you trust</title>
+<style>
+:root{--bg:#081426;--panel:#101f35;--panel2:#142741;--ink:#f4f8ff;--muted:#9db0c9;--line:#263b57;--cyan:#58e0d0;--blue:#79aaff;--amber:#ffc66d;--red:#ff8585;--green:#79e2ae}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 80% 0%,#163b56 0,transparent 35%),var(--bg);color:var(--ink);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;line-height:1.5}
+button,textarea{font:inherit}.wrap{width:min(1100px,92%);margin:auto}.nav{display:flex;justify-content:space-between;align-items:center;padding:20px 0;border-bottom:1px solid #ffffff12}.brand{display:flex;align-items:center;gap:10px;font-weight:800;letter-spacing:.2px}.logo{width:38px;height:38px;border-radius:12px;background:linear-gradient(135deg,var(--cyan),var(--blue));display:grid;place-items:center;color:#07182b;font-weight:900;font-size:20px}.navtag{font-size:12px;color:var(--cyan);border:1px solid #58e0d055;border-radius:99px;padding:6px 10px}
+.hero{padding:54px 0 34px;display:grid;grid-template-columns:1.15fr .85fr;gap:30px;align-items:center}.eyebrow{color:var(--cyan);font-size:12px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase}.hero h1{font-size:clamp(38px,6vw,66px);line-height:1.04;letter-spacing:-2px;margin:14px 0}.hero h1 span{color:var(--cyan)}.hero p{color:var(--muted);font-size:17px;max-width:600px}.hero-actions{display:flex;gap:12px;flex-wrap:wrap;margin-top:24px}.btn{border:0;border-radius:12px;padding:13px 18px;font-weight:800;cursor:pointer;transition:.2s}.btn:hover{transform:translateY(-1px)}.primary{background:var(--cyan);color:#07182b}.secondary{background:#ffffff0b;border:1px solid var(--line);color:var(--ink)}.hero-card{border:1px solid #58e0d044;background:linear-gradient(145deg,#173b4b,#102039 70%);border-radius:24px;padding:24px;box-shadow:0 24px 70px #0005}.orb{width:84px;height:84px;border-radius:25px;background:linear-gradient(135deg,#58e0d0,#79aaff);display:grid;place-items:center;color:#07182b;font-size:40px;margin-bottom:20px}.hero-card h3{margin:0 0 6px;font-size:21px}.hero-card p{font-size:14px;margin:0;color:#b7c9dc}.minirow{display:flex;gap:8px;margin-top:20px}.mini{flex:1;padding:12px;background:#07182b77;border:1px solid #ffffff12;border-radius:13px}.mini b{display:block;font-size:18px}.mini small{color:var(--muted)}
+.section{padding:28px 0 44px}.section-head{display:flex;justify-content:space-between;gap:20px;align-items:end;margin-bottom:18px}.section h2{font-size:28px;letter-spacing:-.7px;margin:0}.section-head p{margin:5px 0 0;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1.1fr .9fr;gap:18px}.panel{background:linear-gradient(160deg,#13243b,#0e1c30);border:1px solid var(--line);border-radius:20px;padding:22px}.panel h3{margin:0 0 8px;font-size:19px}.hint{color:var(--muted);font-size:13px;margin:0 0 14px}textarea{width:100%;min-height:180px;resize:vertical;background:#071426;border:1px solid #334b68;border-radius:14px;padding:15px;color:var(--ink);outline:none}textarea:focus{border-color:var(--cyan);box-shadow:0 0 0 3px #58e0d01c}.actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:12px}.smallbtn{font-size:13px;padding:10px 13px}.result{display:none;margin-top:16px;border-radius:15px;padding:16px;background:#081729;border:1px solid var(--line)}.result.show{display:block}.resulttop{display:flex;justify-content:space-between;align-items:center;gap:12px}.score{font-size:30px;font-weight:900}.pill{border-radius:99px;padding:6px 10px;font-size:12px;font-weight:900}.risk-low{color:var(--green);background:#79e2ae1a}.risk-mid{color:var(--amber);background:#ffc66d1a}.risk-high{color:var(--red);background:#ff85851a}.reasons{padding-left:19px;color:#c7d5e5;font-size:14px}.disclaimer{font-size:12px;color:var(--muted);margin-top:12px}.side-list{display:grid;gap:10px}.tip{display:flex;gap:12px;padding:13px;border-radius:14px;background:#ffffff07;border:1px solid #ffffff0c}.tipicon{width:34px;height:34px;flex:none;border-radius:10px;background:#58e0d01b;color:var(--cyan);display:grid;place-items:center;font-weight:900}.tip b{display:block;font-size:14px}.tip span{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.learn{background:var(--panel);border:1px solid var(--line);border-radius:17px;padding:18px}.learn .num{color:var(--cyan);font-size:12px;font-weight:900;letter-spacing:1px}.learn h3{font-size:16px;margin:8px 0}.learn p{font-size:13px;color:var(--muted);margin:0}
+.footer{border-top:1px solid #ffffff16;padding:24px 0 40px;color:var(--muted);font-size:12px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.toast{position:fixed;bottom:18px;left:50%;transform:translateX(-50%);background:#e8fff9;color:#07182b;padding:10px 16px;border-radius:99px;font-size:13px;font-weight:800;display:none;box-shadow:0 10px 35px #0008}.toast.show{display:block}
+@media(max-width:760px){.hero{grid-template-columns:1fr;padding-top:38px}.hero-card{max-width:520px}.grid{grid-template-columns:1fr}.cards{grid-template-columns:1fr}.section-head{display:block}.nav{padding:15px 0}.hero h1{letter-spacing:-1.3px}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="brand"><div class="logo">T</div><span>TrustLens <span style="color:var(--cyan)">NG</span></span></div>
+    <div class="navtag">A DIGITAL SAFETY PROJECT</div>
+  </nav>
+
+  <header class="hero">
+    <div>
+      <div class="eyebrow">Think clearly. Check carefully.</div>
+      <h1>Check the offer.<br><span>Protect your next move.</span></h1>
+      <p>TrustLens NG helps people examine online job offers and earning opportunities for common warning signs before they share information or take action.</p>
+      <div class="hero-actions">
+        <button class="btn primary" onclick="document.getElementById('checker').scrollIntoView({behavior:'smooth'})">Check an opportunity ↘</button>
+        <button class="btn secondary" onclick="document.getElementById('learn').scrollIntoView({behavior:'smooth'})">Explore safety tips</button>
+      </div>
+    </div>
+    <div class="hero-card">
+      <div class="orb">⌕</div>
+      <h3>A clearer second look</h3>
+      <p>Review the wording, spot possible red flags, and learn what to verify independently.</p>
+      <div class="minirow">
+        <div class="mini"><b>01</b><small>Paste offer</small></div>
+        <div class="mini"><b>02</b><small>Review signs</small></div>
+        <div class="mini"><b>03</b><small>Verify safely</small></div>
+      </div>
+    </div>
+  </header>
+
+  <section class="section" id="checker">
+    <div class="section-head"><div><div class="eyebrow">Opportunity review tool</div><h2>Check an online offer</h2><p>Paste the text of a job post, earning offer, or message. Do not include passwords or private information.</p></div></div>
+    <div class="grid">
+      <div class="panel">
+        <h3>What did the message say?</h3>
+        <p class="hint">The review runs in this browser. Your text is not sent to a server or saved by this page.</p>
+        <textarea id="offer" maxlength="5000" placeholder="Paste an opportunity message here..."></textarea>
+        <div class="actions">
+          <button class="btn primary" id="analyze">Review warning signs</button>
+          <button class="btn secondary smallbtn" id="sample">Try sample</button>
+          <button class="btn secondary smallbtn" id="clear">Clear</button>
+        </div>
+        <div class="result" id="result" aria-live="polite">
+          <div class="resulttop"><div><div class="eyebrow">Indicator score</div><div class="score" id="score">—</div></div><span class="pill" id="level">Awaiting review</span></div>
+          <p id="summary" style="color:#c7d5e5;font-size:14px"></p>
+          <b style="font-size:13px">Signals found</b>
+          <ul class="reasons" id="reasons"></ul>
+          <div class="disclaimer">This is an educational, rule-based check—not an AI verdict, background investigation, or guarantee. A low score does not prove an offer is safe. Verify the employer using independently found official contact details.</div>
+          <div class="actions"><button class="btn secondary smallbtn" id="copy">Copy review</button></div>
+        </div>
+      </div>
+      <aside class="panel">
+        <h3>Before you respond</h3>
+        <p class="hint">A quick safety routine for any online opportunity.</p>
+        <div class="side-list">
+          <div class="tip"><div class="tipicon">1</div><div><b>Check the organisation</b><span>Find its official website and contact details independently.</span></div></div>
+          <div class="tip"><div class="tipicon">2</div><div><b>Question upfront payments</b><span>Be cautious if you must pay to unlock a job or receive earnings.</span></div></div>
+          <div class="tip"><div class="tipicon">3</div><div><b>Protect private details</b><span>Never share passwords, one-time codes, or banking PINs.</span></div></div>
+          <div class="tip"><div class="tipicon">4</div><div><b>Slow down</b><span>Pressure and “act now” demands deserve extra scrutiny.</span></div></div>
+        </div>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section" id="learn">
+    <div class="section-head"><div><div class="eyebrow">Learn the signals</div><h2>Four signs worth checking</h2><p>These clues do not prove fraud by themselves. Look for context and verify independently.</p></div></div>
+    <div class="cards">
+      <article class="learn"><div class="num">SIGNAL 01</div><h3>Unrealistic promises</h3><p>Very high pay for little work, especially when there is no clear job description or selection process.</p></article>
+      <article class="learn"><div class="num">SIGNAL 02</div><h3>Upfront payment</h3><p>Requests for registration fees, deposits, or payment to release a job or promised earnings.</p></article>
+      <article class="learn"><div class="num">SIGNAL 03</div><h3>Urgent pressure</h3><p>Threats that an offer will disappear immediately if you do not act or pay at once.</p></article>
+    </div>
+    <div class="cards" style="margin-top:14px">
+      <article class="learn"><div class="num">SIGNAL 04</div><h3>Sensitive information</h3><p>Requests for passwords, one-time passcodes, PINs, or unnecessary identity and banking details.</p></article>
+      <article class="learn"><div class="num">GOOD PRACTICE</div><h3>Verify outside the message</h3><p>Search for the company yourself. Do not rely only on links, phone numbers, or screenshots supplied by a recruiter.</p></article>
+      <article class="learn"><div class="num">REMEMBER</div><h3>Pause before acting</h3><p>Ask a trusted adult or knowledgeable person to review an offer if anything feels confusing or pressured.</p></article>
+    </div>
+  </section>
+
+  <footer class="footer">
+    <div><b style="color:var(--ink)">TrustLens NG</b><br>Independent educational prototype · Built to encourage safer online decisions.</div>
+    <div>Privacy: text is analysed locally in this browser and is not uploaded by this prototype.<br>TrustLens NG does not certify employers or guarantee an offer is legitimate.</div>
+  </footer>
+</div>
+<div class="toast" id="toast">Copied to clipboard</div>
+<script>
+const $=id=>document.getElementById(id);
+let lastReport='';
+const rules=[
+ {terms:['pay a fee','registration fee','activation fee','deposit','processing fee','pay first','upfront payment','unlock your account','withdrawal fee'],weight:30,label:'The message appears to request an upfront payment.'},
+ {terms:['guaranteed income','guaranteed profit','earn ₦','earn $','make money instantly','no experience needed','easy money','100% guaranteed'],weight:18,label:'The message makes unusually strong or guaranteed earning claims.'},
+ {terms:['urgent','act now','limited time','today only','immediately','last chance','within 24 hours'],weight:12,label:'The message uses urgency or pressure to encourage quick action.'},
+ {terms:['otp','one-time password','verification code','bank pin','banking pin','password','send your pin'],weight:35,label:'The message may be asking for sensitive account or security information.'},
+ {terms:['whatsapp only','telegram only','dm me only','no interview','no experience'],weight:10,label:'The recruitment process may lack normal ways to verify the organisation.'},
+ {terms:['crypto wallet','seed phrase','recovery phrase','send bitcoin','send usdt'],weight:28,label:'The message mentions cryptocurrency transfers or wallet secrets.'},
+ {terms:['click this link to claim','claim your reward','you have been selected'],weight:8,label:'The message uses a claim or selection prompt that should be verified.'}
+];
+function review(){
+ const text=$('offer').value.trim().toLowerCase();
+ if(text.length<15){showToast('Paste a little more text to review.');return}
+ let score=0,found=[];
+ rules.forEach(rule=>{if(rule.terms.some(term=>text.includes(term))){score+=rule.weight;found.push(rule.label)}});
+ score=Math.min(score,100);
+ let level,cls,summary;
+ if(score>=50){level='Higher concern';cls='risk-high';summary='Several warning signs were detected. Do not pay or share sensitive details. Verify the organisation independently before taking any action.'}
+ else if(score>=20){level='Some concerns';cls='risk-mid';summary='One or more warning signs were detected. Pause and verify the details independently before responding.'}
+ else{level='Few signals found';cls='risk-low';summary='This quick check found few of its listed warning signs. That does not mean the offer is genuine—important checks may not appear in the text.'}
+ $('score').textContent=score+'/100';$('level').textContent=level;$('level').className='pill '+cls;$('summary').textContent=summary;
+ $('reasons').innerHTML='';
+ if(found.length===0){let li=document.createElement('li');li.textContent='No listed warning phrases were detected in the text provided.';$('reasons').appendChild(li)}
+ else found.forEach(reason=>{let li=document.createElement('li');li.textContent=reason;$('reasons').appendChild(li)});
+ $('result').classList.add('show');
+ lastReport='TrustLens NG review\nIndicator score: '+score+'/100\nLevel: '+level+'\n'+summary+'\nSignals:\n'+(found.length?found.map(x=>'- '+x).join('\n'):'- No listed warning phrases detected')+'\n\nEducational rule-based check only; not a guarantee or AI verdict.';
+}
+function showToast(msg){$('toast').textContent=msg;$('toast').classList.add('show');setTimeout(()=>$('toast').classList.remove('show'),2200)}
+$('analyze').addEventListener('click',review);
+$('sample').addEventListener('click',()=>{$('offer').value='Congratulations! You have been selected to earn ₦250,000 every week with no experience. Pay a small registration fee today to activate your account. Limited time offer. Message us on WhatsApp only.';review()});
+$('clear').addEventListener('click',()=>{$('offer').value='';$('result').classList.remove('show');lastReport=''});
+$('copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText(lastReport);showToast('Review copied')}catch(e){showToast('Copy is unavailable in this browser')}});
+</script>
+</body>
+</html>
